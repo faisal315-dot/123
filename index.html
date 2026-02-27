@@ -352,79 +352,22 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
-<style>
-#chatbot-box {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 320px;
-  height: 420px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.2);
-  display: none;
-  flex-direction: column;
-}
-#chatbot-toggle {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 60px;
-  height: 60px;
-  background: #4A6CF7;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 28px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-}
-#chat-messages {
-  flex: 1;
-  padding: 10px;
-  overflow-y: auto;
-}
-</style>
+			<script src="https://chat-bubble-magic-38.lovable.app/chat-widget.js"></script>
+			<script>
+			  ChatWidget.init({
+			    webhookUrl: "https://n8n.faisalsden.online/webhook/5fe279c8-7561-44d6-be97-bd499e28e9c1",
+			    title: "AI Assistant",
+			    subtitle: "How can I help you today?",
+			    logo: "https://api.dicebear.com/7.x/bottts/svg?seed=assistant&backgroundColor=ffc107",
+			    welcomeMessage: "Hello! 👋 I'm your AI assistant. How can I help you today?",
+			    suggestions: ["Tell me about your services","How does this work?","Get started"],
+			    primaryColor: "#FFC107",
+			    position: "bottom-right"
+			  });
+			</script>
 
-<div id="chatbot-toggle">💬</div>
-
-<div id="chatbot-box">
-  <div id="chat-messages"></div>
-  <input id="chat-input" placeholder="Type here…" style="padding:10px; width:100%; border:none; border-top:1px solid #ccc;">
-</div>
-
-<script>
-const toggle = document.getElementById("chatbot-toggle");
-const box = document.getElementById("chatbot-box");
-const messages = document.getElementById("chat-messages");
-const input = document.getElementById("chat-input");
-
-toggle.onclick = () => {
-  box.style.display = box.style.display === "none" ? "flex" : "none";
-};
-
-input.addEventListener("keydown", async (e) => {
-  if (e.key === "Enter") {
-    const userMessage = input.value;
-    input.value = "";
-
-    messages.innerHTML += `<div><b>You:</b> ${userMessage}</div>`;
-
-    const res = await fetch("https://n8n.faisalsden.online/webhook/5e4f31a7-cb99-4513-97ca-67b9922f3cdc", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: userMessage })
-    });
-
-    const data = await res.json();
-
-    messages.innerHTML += `<div><b>Bot:</b> ${data.reply}</div>`;
-    messages.scrollTop = messages.scrollHeight;
-  }
-});
-</script>
 
 
 	</body>
+
 </html>
